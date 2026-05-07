@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEH Panel | Zero Trace Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body class="dark-theme">
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h1>CEH PANEL</h1>
+                <p>Advanced Management System</p>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Username" required value="zero">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-key"></i>
+                    <input type="password" id="password" placeholder="Password" required value="Brata@88">
+                </div>
+                <button type="submit" id="login-btn">
+                    <span>Login to Dashboard</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+            <div id="login-error" class="error-msg"></div>
+        </div>
+    </div>
+
+    <div id="dashboard-screen" class="screen">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-ghost"></i>
+                <span>CEH PANEL</span>
+            </div>
+            <nav>
+                <a href="#" class="nav-item active" data-view="devices">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Devices</span>
+                </a>
+                <a href="#" class="nav-item" data-view="sms">
+                    <i class="fas fa-envelope"></i>
+                    <span>SMS Logs</span>
+                </a>
+                <a href="#" class="nav-item" data-view="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <div class="nav-spacer"></div>
+                <a href="#" id="logout-btn" class="nav-item logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="top-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="device-search" placeholder="Search devices by ID, model, or brand...">
+                </div>
+                <div class="stats-mini">
+                    <div class="stat-pill">
+                        <span class="label">Total</span>
+                        <span id="stat-total" class="value">0</span>
+                    </div>
+                    <div class="stat-pill online">
+                        <span class="label">Online</span>
+                        <span id="stat-online" class="value">0</span>
+                    </div>
+                </div>
+            </header>
+
+            <section id="devices-view" class="view active">
+                <div class="view-header">
+                    <h2>Target Devices</h2>
+                    <button id="refresh-btn" class="btn-secondary">
+                        <i class="fas fa-sync-alt"></i>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+                <div id="devices-grid" class="devices-grid">
+                    <!-- Devices will be injected here -->
+                    <div class="loader"></div>
+                </div>
+            </section>
+
+            <section id="settings-view" class="view">
+                <div class="view-header">
+                    <h2>Admin Settings</h2>
+                </div>
+                <div class="settings-container">
+                    <div class="settings-card">
+                        <h3><i class="fas fa-id-card"></i> Panel Credentials</h3>
+                        <p class="description">View or update the administrative login credentials for this panel.</p>
+                        
+                        <div class="live-pass-box">
+                            <div class="pass-item">
+                                <label>Current Username</label>
+                                <div class="value-row">
+                                    <span id="current-username">Loading...</span>
+                                    <button class="copy-btn" data-target="current-username"><i class="far fa-copy"></i></button>
+                                </div>
+                            </div>
+                            <div class="pass-item">
+                                <label>Current Password</label>
+                                <div class="value-row">
+                                    <span id="current-password">Loading...</span>
+                                    <button class="copy-btn" data-target="current-password"><i class="far fa-copy"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="change-pass-form" class="settings-form">
+                            <div class="input-group">
+                                <label for="new-username">New Username</label>
+                                <input type="text" id="new-username" placeholder="Leave blank to keep current">
+                            </div>
+                            <div class="input-group">
+                                <label for="new-password">New Password</label>
+                                <input type="text" id="new-password" placeholder="New Password" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Update Credentials</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Device Details Modal -->
+    <div id="device-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Device Details</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="device-info-grid">
+                    <div class="info-card">
+                        <h4>Hardware</h4>
+                        <ul id="info-hardware"></ul>
+                    </div>
+                    <div class="info-card">
+                        <h4>Network</h4>
+                        <ul id="info-network"></ul>
+                    </div>
+                </div>
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="sms">SMS History</button>
+                    <button class="tab-btn" data-tab="commands">Commands</button>
+                </div>
+                <div id="tab-sms" class="tab-content active">
+                    <div class="sms-list" id="modal-sms-list">
+                        <p class="empty">No SMS logs found.</p>
+                    </div>
+                </div>
+                <div id="tab-commands" class="tab-content">
+                    <div class="command-grid">
+                        <button class="cmd-btn" data-cmd="ping">Ping</button>
+                        <button class="cmd-btn" data-cmd="vibrate">Vibrate</button>
+                        <button class="cmd-btn danger" data-cmd="uninstall">Uninstall</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
